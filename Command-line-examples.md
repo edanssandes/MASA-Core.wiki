@@ -36,3 +36,11 @@ The --alignment-edges parameter defines where the alignment can start or end. Op
               -    3: start/end of sequences 1 or 2.                 
               -    +: start/end of sequences 1 and 2.
 ```
+
+
+### Disabling Block-Pruning optimization
+```
+./masa-extension --ram-size=50M --no-block-pruning seq1.fasta seq2.fasta
+```
+Block pruning optimization is able to reduce execution time in more than 50% in some situations. This optimization is enabled by default. If you want to check the effect of disabling it, use the --no-block-pruning parameter.
+
