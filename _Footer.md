@@ -1,0 +1,1 @@
+MASA-Core is the portable component of the MASA architecture.
