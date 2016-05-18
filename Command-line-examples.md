@@ -51,14 +51,14 @@ Block pruning optimization is able to reduce execution time in more than 50% in 
 ```
 You can specify to fork any number of processes, but the actual behavior is platform dependent. Some platforms may limit the number of processes. The alignment result will be placed in one of the FORK.xx subfolder inside the work directory (e.g. work.tmp/FORK.00/alignment.01.txt)
 
-### Forking two processes for parallel execution in two separated machines.
+### Forking paralle processes in two separated machines.
 ```
 machine1:~$ ./masa-extension --split=2 --part=1 --flush-column=socket://localhost:9001 --shared-dir=shared_folder seq1.fasta seq2.fasta
 machine2:~$ ./masa-extension --split=2 --part=2 --load-column=socket://machine1:9001   --shared-dir=shared_folder seq1.fasta seq2.fasta
 ```
 The 'machine1' hostname can be replaced by its IP address. You can use any available port instead of 9001. The 'shared_folder' must be a shared folder accessible from both machines.
 
-### Forking two processes for parallel execution in three separated machines.
+### Forking parallel processes in three separated machines.
 ```
 machine1:~$ ./masa-extension --split=3 --part=1 --flush-column=socket://localhost:9001                                        --shared-dir=shared_folder seq1.fasta seq2.fasta
 machine2:~$ ./masa-extension --split=3 --part=2 --flush-column=socket://localhost:9002 --load-column=socket://machine1:9001   --shared-dir=shared_folder seq1.fasta seq2.fasta
