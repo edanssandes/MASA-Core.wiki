@@ -66,4 +66,11 @@ machine3:~$ ./masa-extension --split=3 --part=3                                 
 ```
 You can extend this idea to any number of machines. In each machine, you can also use the --fork parameter in order to launch more than one processes in each machine (e.g. machine1 may fork 2 processes, machine 2 and 3 may fork 3 processes each, producing a total of 8 processes in a chain).
 
- 
+### Forking parallel processes with different loads.
+```
+machine1:~$ ./masa-extension --split=20,20,10,50 --part=1 ... seq1.fasta seq2.fasta
+machine2:~$ ./masa-extension --split=20,20,10,50 --part=2 ... seq1.fasta seq2.fasta
+machine3:~$ ./masa-extension --split=20,20,10,50 --part=3 ... seq1.fasta seq2.fasta
+machine4:~$ ./masa-extension --split=20,20,10,50 --part=4 ... seq1.fasta seq2.fasta
+```
+Use the --split parameter to specify the proportional weights separated by commas. In the above example, the processes will receive a load balance of respectively 20%, 20%, 10% and 50%.
